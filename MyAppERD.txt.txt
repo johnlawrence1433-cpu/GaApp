@@ -1,0 +1,65 @@
+erDiagram
+
+    STUDENT {
+        int student_id PK
+        string first_name
+        string last_name
+        string gender
+        date date_of_birth
+        string grade_level
+        string section
+        string contact_number
+        string address
+    }
+
+    CLINIC_STAFF {
+        int staff_id PK
+        string first_name
+        string last_name
+        string role
+        string contact_number
+    }
+
+    VISIT_RECORD {
+        int visit_id PK
+        int student_id FK
+        int staff_id FK
+        date visit_date
+        time time_in
+        time time_out
+        string chief_complaint
+        string diagnosis
+        string treatment
+        string remarks
+    }
+
+    MEDICATION {
+        int medication_id PK
+        string name
+        string description
+        int stock_quantity
+    }
+
+    PRESCRIPTION {
+        int prescription_id PK
+        int visit_id FK
+        int medication_id FK
+        string dosage
+        string frequency
+        string duration
+    }
+
+    ATTENDANCE_LOG {
+        int log_id PK
+        int student_id FK
+        int visit_id FK
+        string status
+        datetime timestamp
+    }
+
+    STUDENT ||--o{ VISIT_RECORD : has
+    CLINIC_STAFF ||--o{ VISIT_RECORD : handles
+    VISIT_RECORD ||--o{ PRESCRIPTION : includes
+    MEDICATION ||--o{ PRESCRIPTION : used_in
+    VISIT_RECORD ||--o{ ATTENDANCE_LOG : logs
+    STUDENT ||--o{ ATTENDANCE_LOG : has

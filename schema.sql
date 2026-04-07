@@ -1,0 +1,1 @@
+SELECT * FROM school_clinic_db.visit_records;
